@@ -7,7 +7,7 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/mipmip/atuin-threads-tui/internal/atuin"
+	"github.com/mipmip/ook/internal/atuin"
 )
 
 func openDetail(t *testing.T, conv atuin.Conversation, width, height int) (Model, tea.Cmd) {

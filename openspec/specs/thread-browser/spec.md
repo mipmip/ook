@@ -645,14 +645,14 @@ than 50 KB SHALL be written to a file instead of the clipboard.
 ### Requirement: Export a selection or a thread to a file
 
 The view SHALL write the selection to a file with `w` and the whole thread with
-`e`. The file SHALL be named `att-<short id>-<first>-<last>.md` in the working
+`e`. The file SHALL be named `ook-<short id>-<first>-<last>.md` in the working
 directory, SHALL be created only when it does not exist yet, and the status
 line SHALL report the path.
 
 #### Scenario: Write the selection
 
 - **WHEN** `w` is pressed with messages 12 to 14 of `fd025611` selected
-- **THEN** the file `att-fd025611-12-14.md` is written and its path is shown
+- **THEN** the file `ook-fd025611-12-14.md` is written and its path is shown
 
 #### Scenario: Export the whole thread
 

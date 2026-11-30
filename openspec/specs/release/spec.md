@@ -13,13 +13,13 @@ that file, so no second copy of the number exists to drift.
 
 #### Scenario: The binary reports the file
 
-- **WHEN** `att --version` runs on a plain `go build` and on a `nix build`
+- **WHEN** `ook --version` runs on a plain `go build` and on a `nix build`
 - **THEN** both print the version held in `VERSION`
 
 #### Scenario: The flake reads the file
 
 - **WHEN** `VERSION` holds `0.2.0` and `nix build` runs
-- **THEN** the derivation's version is `0.2.0` and `att --version` prints `0.2.0`
+- **THEN** the derivation's version is `0.2.0` and `ook --version` prints `0.2.0`
 
 #### Scenario: An unreadable version fails loudly
 
@@ -59,7 +59,7 @@ tag it `v<version>`, and push the commit and the tag.
 
 ### Requirement: Publish binaries on a tag
 
-A GitHub workflow SHALL run on a `v*` tag, build the `att` binary for linux and
+A GitHub workflow SHALL run on a `v*` tag, build the `ook` binary for linux and
 darwin on amd64 and arm64, and publish them as release assets with checksums and
 notes taken from the changelog section for that version.
 

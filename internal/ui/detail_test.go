@@ -7,7 +7,7 @@ import (
 
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/mipmip/atuin-threads-tui/internal/atuin"
+	"github.com/mipmip/ook/internal/atuin"
 )
 
 func detailModel(conv atuin.Conversation, width int) Model {

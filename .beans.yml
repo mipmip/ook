@@ -2,12 +2,12 @@
 # See: https://github.com/hmans/beans
 project:
     # Human-readable project name (displayed in the UI)
-    name: atuin-threads-tui
+    name: ook
 beans:
     # Directory where bean files are stored
     path: .beans
     # Prefix for bean IDs (e.g., "myproject-abc1")
-    prefix: atuin-threads-tui-
+    prefix: ook-
     # Length of the random ID suffix
     id_length: 4
     # Default status for new beans

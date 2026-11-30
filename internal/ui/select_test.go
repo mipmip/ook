@@ -10,7 +10,7 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/mipmip/atuin-threads-tui/internal/atuin"
+	"github.com/mipmip/ook/internal/atuin"
 )
 
 func stamp(hour, minute int) time.Time {
@@ -128,20 +128,20 @@ func TestExportErrorMarksTheFirstLine(t *testing.T) {
 }
 
 func TestExportNameUsesOneBasedMessages(t *testing.T) {
-	if got := exportName("fd025611", 11, 13); got != "att-fd025611-12-14.md" {
+	if got := exportName("fd025611", 11, 13); got != "ook-fd025611-12-14.md" {
 		t.Fatalf("name = %q", got)
 	}
 }
 
 func TestWriteExportRefusesOverwrite(t *testing.T) {
 	dir := t.TempDir()
-	if _, err := writeExport(dir, "att-x-1-2.md", "one"); err != nil {
+	if _, err := writeExport(dir, "ook-x-1-2.md", "one"); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := writeExport(dir, "att-x-1-2.md", "two"); err == nil {
+	if _, err := writeExport(dir, "ook-x-1-2.md", "two"); err == nil {
 		t.Fatal("the second write replaced the file")
 	}
-	data, err := os.ReadFile(filepath.Join(dir, "att-x-1-2.md"))
+	data, err := os.ReadFile(filepath.Join(dir, "ook-x-1-2.md"))
 	if err != nil || string(data) != "one" {
 		t.Fatalf("file = %q, %v", data, err)
 	}
@@ -351,7 +351,7 @@ func feedCopy(t *testing.T, m Model, cmd tea.Cmd) Model {
 
 func TestCopyDoesNotBlockOnADaemonisingTool(t *testing.T) {
 	dir := t.TempDir()
-	script := filepath.Join(dir, "att-fake-clip")
+	script := filepath.Join(dir, "ook-fake-clip")
 	body := "#!/bin/sh\nsleep 5 &\nexit 0\n"
 	if err := os.WriteFile(script, []byte(body), 0o755); err != nil {
 		t.Fatal(err)
@@ -360,7 +360,7 @@ func TestCopyDoesNotBlockOnADaemonisingTool(t *testing.T) {
 
 	done := make(chan error, 1)
 	go func() {
-		done <- runClipboard(clipboardTool{name: "att-fake-clip"}, "hello")
+		done <- runClipboard(clipboardTool{name: "ook-fake-clip"}, "hello")
 	}()
 	select {
 	case err := <-done:
@@ -401,7 +401,7 @@ func TestWriteSelectionWritesAFile(t *testing.T) {
 	}
 
 	m, _ = pressRune(t, m, 'w')
-	if name != "att-2cf53ec4-1-1.md" {
+	if name != "ook-2cf53ec4-1-1.md" {
 		t.Fatalf("name = %q", name)
 	}
 	if !strings.Contains(payload, "Please bootstrap this repository.") {

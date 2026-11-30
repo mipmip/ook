@@ -23,13 +23,13 @@ func TestRun(t *testing.T) {
 			name:       "version",
 			args:       []string{"--version"},
 			wantCode:   0,
-			wantStdout: "att " + version + "\n",
+			wantStdout: "ook " + version + "\n",
 		},
 		{
 			name:       "help short",
 			args:       []string{"-h"},
 			wantCode:   0,
-			wantStdout: "att - browse atuin threads",
+			wantStdout: "ook - browse atuin threads",
 		},
 		{
 			name:       "help long",
@@ -85,8 +85,8 @@ func TestVersionComesFromFile(t *testing.T) {
 	if code := run([]string{"--version"}, &stdout, &stderr); code != 0 {
 		t.Fatalf("exit code = %d, want 0", code)
 	}
-	if got := stdout.String(); got != "att "+want+"\n" {
-		t.Fatalf("stdout = %q, want %q", got, "att "+want+"\n")
+	if got := stdout.String(); got != "ook "+want+"\n" {
+		t.Fatalf("stdout = %q, want %q", got, "ook "+want+"\n")
 	}
 }
 

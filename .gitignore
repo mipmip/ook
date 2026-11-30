@@ -2,7 +2,7 @@
 /result-*
 coverage.out
 .direnv/
-/att
+/ook
 ui.test
 .claude/
 .opencode/

@@ -7,7 +7,7 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/mipmip/atuin-threads-tui/internal/atuin"
+	"github.com/mipmip/ook/internal/atuin"
 )
 
 func typeText(t *testing.T, m Model, text string) Model {

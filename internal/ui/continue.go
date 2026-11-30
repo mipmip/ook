@@ -7,8 +7,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/mipmip/atuin-threads-tui/internal/atuin"
-	"github.com/mipmip/atuin-threads-tui/internal/resume"
+	"github.com/mipmip/ook/internal/atuin"
+	"github.com/mipmip/ook/internal/resume"
 )
 
 type continuer interface {

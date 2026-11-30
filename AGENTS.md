@@ -1,4 +1,4 @@
-# atuin-threads-tui (ATT)
+# ook
 
 A terminal user interface for browsing the threads from your atuin shell
 history. Atuin records every command and groups the history of a session into
@@ -14,7 +14,7 @@ database read-only. Proposals live in `openspec/`, the issue tracker lives in
 ## Commands
 
 ```bash
-att                                           # run the TUI
+ook                                           # run the TUI
 nix develop                                   # dev shell with go, gopls, sqlite
 nix flake check                               # build + vet + tests + coverage gate
 nix build                                     # build the binary
@@ -33,8 +33,10 @@ Override with `MIN_TOTAL` and `MIN_CORE` when running `scripts/gate.sh` directly
 
 ## Beans
 
-When I refer to issues like atuin-threads-tui-rn3b checkout the task
-in @.beans/atuin-threads-tui-rn3b-*.md
+When I refer to issues like ook-rn3b checkout the task in
+@.beans/ook-rn3b-*.md. Beans created before the rename keep the prefix
+`atuin-threads-tui-`, such as atuin-threads-tui-rn3b in
+@.beans/atuin-threads-tui-rn3b-*.md.
 
 In this project we will use these tasks as epics for making openspec proposals.
 

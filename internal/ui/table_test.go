@@ -8,7 +8,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/mipmip/atuin-threads-tui/internal/atuin"
+	"github.com/mipmip/ook/internal/atuin"
 )
 
 func TestTableColumnsLineUp(t *testing.T) {

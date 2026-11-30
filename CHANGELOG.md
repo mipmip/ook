@@ -16,6 +16,10 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   session in the current directory as a new session, for projects that moved or
   were renamed.
 
+### Changed
+- **BREAKING**: the project is now called ook. The command `att` is renamed to
+  `ook`, and exported files start with `ook-` instead of `att-`.
+
 
 ## [0.1.0] - 2026-11-16
 

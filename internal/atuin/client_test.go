@@ -218,7 +218,7 @@ func TestSearchMalformed(t *testing.T) {
 }
 
 func TestMissingBinary(t *testing.T) {
-	c := New(WithBinary("att-atuin-does-not-exist"))
+	c := New(WithBinary("ook-atuin-does-not-exist"))
 
 	_, err := c.List(context.Background())
 	if err == nil || !strings.Contains(err.Error(), "listing threads") {

@@ -12,7 +12,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/mipmip/atuin-threads-tui/internal/atuin"
+	"github.com/mipmip/ook/internal/atuin"
 )
 
 var sgr = regexp.MustCompile("\x1b\\[[0-9;]*m")
@@ -465,5 +465,13 @@ func TestBlockLines(t *testing.T) {
 
 	if got := blockLines(atuin.Content{Type: "unknown"}, 40, 40, nil); len(got) != 1 || !strings.Contains(plain(got[0]), "unknown") {
 		t.Errorf("unknown block = %q, want a label", got)
+	}
+}
+
+func TestHeaderNamesTheApp(t *testing.T) {
+	m := loaded(t, &fakeSource{threads: sampleThreads()})
+	first := strings.SplitN(plain(m.View()), "\n", 2)[0]
+	if first != "ook · atuin threads" {
+		t.Fatalf("header = %q", first)
 	}
 }

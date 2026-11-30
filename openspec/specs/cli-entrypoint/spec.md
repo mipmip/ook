@@ -7,25 +7,25 @@ TBD - created by archiving change att-bootstrap. Update Purpose after archive.
 
 ### Requirement: Binary identity
 
-The project SHALL build a single executable named `att`. Its version SHALL come
+The project SHALL build a single executable named `ook`. Its version SHALL come
 from the repository `VERSION` file, both when built with `go build` and when
 built with `nix build`.
 
 #### Scenario: Version flag
 
-- **WHEN** `att --version` is run
-- **THEN** it prints `att <version>` to stdout, where `<version>` is the content
+- **WHEN** `ook --version` is run
+- **THEN** it prints `ook <version>` to stdout, where `<version>` is the content
   of `VERSION`, and exits with status 0
 
 #### Scenario: Help flag
 
-- **WHEN** `att --help` is run
-- **THEN** it prints usage naming `att` and exits with status 0
+- **WHEN** `ook --help` is run
+- **THEN** it prints usage naming `ook` and exits with status 0
 
 #### Scenario: Version follows the file
 
 - **WHEN** `VERSION` is changed and the binary is rebuilt
-- **THEN** `att --version` prints the new value without editing Go source
+- **THEN** `ook --version` prints the new value without editing Go source
 
 ### Requirement: Startup failure is reported
 
@@ -34,7 +34,7 @@ UI cannot start.
 
 #### Scenario: Unknown flag
 
-- **WHEN** `att --nope` is run
+- **WHEN** `ook --nope` is run
 - **THEN** it writes an error mentioning the unknown flag to stderr and exits
   with status 2
 

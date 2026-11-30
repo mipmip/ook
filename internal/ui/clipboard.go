@@ -42,7 +42,7 @@ func runClipboard(tool clipboardTool, text string) error {
 	cmd := exec.Command(path, tool.args...)
 	cmd.Stdin = strings.NewReader(text)
 	cmd.Stdout = nil
-	out, err := os.CreateTemp("", "att-clipboard-*")
+	out, err := os.CreateTemp("", "ook-clipboard-*")
 	if err != nil {
 		return err
 	}

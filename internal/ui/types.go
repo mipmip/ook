@@ -3,7 +3,7 @@ package ui
 import (
 	"strings"
 
-	"github.com/mipmip/atuin-threads-tui/internal/atuin"
+	"github.com/mipmip/ook/internal/atuin"
 )
 
 type typeMask uint8

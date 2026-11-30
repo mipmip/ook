@@ -11,8 +11,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/mipmip/atuin-threads-tui/internal/atuin"
-	"github.com/mipmip/atuin-threads-tui/internal/ui"
+	"github.com/mipmip/ook/internal/atuin"
+	"github.com/mipmip/ook/internal/ui"
 )
 
 //go:embed VERSION
@@ -20,10 +20,10 @@ var versionFile string
 
 var version = strings.TrimSpace(versionFile)
 
-const usage = `att - browse atuin threads
+const usage = `ook - browse atuin threads
 
 Usage:
-  att [flags]
+  ook [flags]
 
 Flags:
   --version   print version and exit
@@ -41,7 +41,7 @@ func main() {
 }
 
 func run(args []string, stdout, stderr io.Writer) int {
-	fs := flag.NewFlagSet("att", flag.ContinueOnError)
+	fs := flag.NewFlagSet("ook", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	fs.Usage = func() { fmt.Fprint(stdout, usage) }
 
@@ -55,17 +55,17 @@ func run(args []string, stdout, stderr io.Writer) int {
 	}
 
 	if *showVersion {
-		fmt.Fprintf(stdout, "att %s\n", version)
+		fmt.Fprintf(stdout, "ook %s\n", version)
 		return 0
 	}
 
 	if fs.NArg() > 0 {
-		fmt.Fprintf(stderr, "att: unknown argument %q\n", fs.Arg(0))
+		fmt.Fprintf(stderr, "ook: unknown argument %q\n", fs.Arg(0))
 		return 2
 	}
 
 	if err := runProgram(ui.New(atuin.New()), stdout); err != nil {
-		fmt.Fprintf(stderr, "att: %v\n", err)
+		fmt.Fprintf(stderr, "ook: %v\n", err)
 		return 1
 	}
 

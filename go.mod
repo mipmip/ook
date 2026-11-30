@@ -1,4 +1,4 @@
-module github.com/mipmip/atuin-threads-tui
+module github.com/mipmip/ook
 
 go 1.24.0
 

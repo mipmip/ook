@@ -9,7 +9,7 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/mipmip/atuin-threads-tui/internal/atuin"
+	"github.com/mipmip/ook/internal/atuin"
 )
 
 const maxBlockLines = 8
@@ -50,7 +50,7 @@ var (
 func (m Model) View() string {
 	var b strings.Builder
 
-	b.WriteString(titleStyle.Render("att"))
+	b.WriteString(titleStyle.Render("ook"))
 	b.WriteString(mutedStyle.Render(" · atuin threads"))
 	b.WriteString("\n")
 

@@ -5,7 +5,7 @@ usage() {
   cat <<'EOF'
 usage: scripts/release.sh <patch|minor|major> [--dry-run]
 
-Bumps cmd/att/VERSION, rolls the Unreleased changelog section into a
+Bumps cmd/ook/VERSION, rolls the Unreleased changelog section into a
 dated section, runs the gate, then commits and tags v<version>.
 EOF
 }
@@ -37,7 +37,7 @@ fi
 root=$(git rev-parse --show-toplevel)
 cd "$root"
 
-version_file="cmd/att/VERSION"
+version_file="cmd/ook/VERSION"
 changelog="CHANGELOG.md"
 
 for file in "$version_file" "$changelog"; do

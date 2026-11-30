@@ -1,5 +1,5 @@
 {
-  description = "atuin-threads-tui: a terminal UI for browsing atuin shell history threads";
+  description = "ook: a terminal UI for browsing atuin shell history threads";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -12,20 +12,20 @@
     {
       packages = forAllSystems (pkgs: {
         default = pkgs.buildGoModule {
-          pname = "att";
+          pname = "ook";
           version =
-            pkgs.lib.removeSuffix "\n" (pkgs.lib.fileContents ./cmd/att/VERSION);
+            pkgs.lib.removeSuffix "\n" (pkgs.lib.fileContents ./cmd/ook/VERSION);
           src = pkgs.lib.cleanSource ./.;
-          subPackages = [ "cmd/att" ];
+          subPackages = [ "cmd/ook" ];
           vendorHash = null;
-          meta.mainProgram = "att";
+          meta.mainProgram = "ook";
         };
       });
 
       apps = forAllSystems (pkgs: {
         default = {
           type = "app";
-          program = "${self.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/att";
+          program = "${self.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/ook";
           meta.description = "Browse atuin threads in the terminal";
         };
       });
@@ -40,13 +40,13 @@
             jq
           ];
           shellHook = ''
-            echo "atuin-threads-tui dev shell: go $(go version | awk '{print $3}')"
+            echo "ook dev shell: go $(go version | awk '{print $3}')"
           '';
         };
       });
 
       checks = forAllSystems (pkgs: {
-        gate = pkgs.runCommand "atuin-threads-tui-gate" {
+        gate = pkgs.runCommand "ook-gate" {
           nativeBuildInputs = with pkgs; [ go bash coreutils gawk gnused ];
           src = pkgs.lib.cleanSource ./.;
         } ''

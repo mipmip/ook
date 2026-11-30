@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/mipmip/atuin-threads-tui/internal/atuin"
+	"github.com/mipmip/ook/internal/atuin"
 )
 
 type exportMessage struct {
@@ -249,7 +249,7 @@ func valueString(value any) string {
 }
 
 func exportName(shortID string, first, last int) string {
-	return fmt.Sprintf("att-%s-%d-%d.md", shortID, first+1, last+1)
+	return fmt.Sprintf("ook-%s-%d-%d.md", shortID, first+1, last+1)
 }
 
 func writeExport(dir, name, payload string) (string, error) {
