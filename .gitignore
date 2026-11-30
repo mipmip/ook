@@ -4,3 +4,5 @@ coverage.out
 .direnv/
 /att
 ui.test
+.claude/
+.opencode/

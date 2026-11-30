@@ -12,6 +12,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `.` narrows the list to threads captured in the current directory and `@` to
   threads from this host, each named in the status line and combinable with the
   text filter and atuin search.
+- `c` in the list or a conversation continues a Claude Code, Codex or opencode
+  session in the current directory as a new session, for projects that moved or
+  were renamed.
 
 
 ## [0.1.0] - 2026-11-16

@@ -10,6 +10,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 
 	"github.com/mipmip/atuin-threads-tui/internal/atuin"
+	"github.com/mipmip/atuin-threads-tui/internal/resume"
 )
 
 type mode int
@@ -20,6 +21,7 @@ const (
 	modeFilter
 	modeTypes
 	modeSelect
+	modeConfirm
 )
 
 type threadsMsg struct {
@@ -92,6 +94,13 @@ type Model struct {
 	writeFile func(string, string, string) (string, error)
 	exportDir string
 
+	continuer      continuer
+	runAgent       func(resume.Command) tea.Cmd
+	confirmThread  atuin.Thread
+	confirmFrom    mode
+	continueNote   string
+	continueFailed bool
+
 	filter      string
 	filterInput string
 	searchQuery string
@@ -108,12 +117,14 @@ type Model struct {
 func New(source atuin.Source) Model {
 	dir, _ := os.Getwd()
 	return Model{
-		source:  source,
-		now:     time.Now,
-		loading: true,
-		width:   80,
-		height:  24,
-		dir:     dir,
+		source:    source,
+		now:       time.Now,
+		loading:   true,
+		width:     80,
+		height:    24,
+		dir:       dir,
+		continuer: resume.New(),
+		runAgent:  execAgent,
 	}
 }
 
@@ -217,6 +228,12 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.notice = fmt.Sprintf("copied %d messages", msg.count)
 		return m, nil
 
+	case preparedMsg:
+		return m.handlePrepared(msg)
+
+	case agentDoneMsg:
+		return m.handleAgentDone(msg)
+
 	case searchMsg:
 		m.searching = false
 		if msg.err != nil {
@@ -264,12 +281,16 @@ func (m Model) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		return m.handleSelectKey(key)
 	case modeFilter:
 		return m.handleFilterKey(key, msg)
+	case modeConfirm:
+		return m.handleConfirmKey(key)
 	}
 
 	return m.handleListKey(key)
 }
 
 func (m Model) handleListKey(key string) (tea.Model, tea.Cmd) {
+	m.continueNote = ""
+	m.continueFailed = false
 	switch key {
 	case "q":
 		return m, tea.Quit
@@ -325,6 +346,10 @@ func (m Model) handleListKey(key string) (tea.Model, tea.Cmd) {
 		m.cursor = len(m.visible()) - 1
 	case "enter":
 		return m, m.openThread()
+	case "c":
+		if thread, ok := m.selected(); ok {
+			return m.startContinue(thread)
+		}
 	}
 
 	m.clampCursor()
@@ -332,6 +357,8 @@ func (m Model) handleListKey(key string) (tea.Model, tea.Cmd) {
 }
 
 func (m Model) handleDetailKey(key string) (tea.Model, tea.Cmd) {
+	m.continueNote = ""
+	m.continueFailed = false
 	switch key {
 	case "q", "esc", "left", "h":
 		m.mode = modeList
@@ -361,6 +388,8 @@ func (m Model) handleDetailKey(key string) (tea.Model, tea.Cmd) {
 			return m, nil
 		}
 		return m.exportThread()
+	case "c":
+		return m.startContinue(m.conversation.Session)
 	case "t":
 		if !m.detail.built {
 			return m, nil

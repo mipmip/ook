@@ -63,7 +63,7 @@ func (m Model) View() string {
 		for len(lines) < height {
 			lines = append(lines, "")
 		}
-		if m.mode == modeDetail {
+		if m.screenMode() == modeDetail {
 			lines = m.withScrollbar(lines)
 		}
 		body = strings.Join(lines, "\n")
@@ -72,13 +72,13 @@ func (m Model) View() string {
 	b.WriteString("\n")
 	b.WriteString(m.status())
 	b.WriteString("\n")
-	b.WriteString(m.hints())
+	b.WriteString(ansi.Truncate(m.hints(), m.width, "…"))
 
 	return b.String()
 }
 
 func (m Model) body() string {
-	if m.mode == modeDetail || m.mode == modeSelect {
+	if screen := m.screenMode(); screen == modeDetail || screen == modeSelect {
 		return m.detailBody()
 	}
 	if m.mode == modeTypes {
@@ -181,6 +181,15 @@ func (m Model) status() string {
 	if m.err != nil {
 		return errorStyle.Render("error: " + m.err.Error())
 	}
+	if m.mode == modeConfirm {
+		return selectedStyle.Render(m.confirmLine())
+	}
+	if m.continueNote != "" && (m.mode == modeList || m.mode == modeDetail) {
+		if m.continueFailed {
+			return errorStyle.Render(m.continueNote)
+		}
+		return mutedStyle.Render(m.continueNote)
+	}
 
 	switch m.mode {
 	case modeFilter:
@@ -260,15 +269,17 @@ func (m Model) scopePrefix() string {
 func (m Model) hints() string {
 	switch m.mode {
 	case modeDetail:
-		return mutedStyle.Render("j/k scroll · space page · t types · v select · e export · esc back · q quit")
+		return mutedStyle.Render("j/k scroll · space page · t types · v select · e export · esc back · q quit · c continue here")
 	case modeTypes:
 		return mutedStyle.Render("space toggle · a all · n conversation · 1-4 preset · enter apply · esc cancel")
 	case modeSelect:
 		return mutedStyle.Render("space mark · j/k message · J/K ten · y copy · w file · e thread · esc back")
+	case modeConfirm:
+		return mutedStyle.Render("y continue · n cancel")
 	case modeFilter:
 		return mutedStyle.Render("type to filter · enter apply · ctrl+u reset · esc clear")
 	default:
-		return mutedStyle.Render("j/k move · / filter · . dir · @ host · ctrl+s search · ctrl+r reload · q quit")
+		return mutedStyle.Render("j/k move · / filter · . dir · @ host · ctrl+s search · ctrl+r reload · q quit · c continue here")
 	}
 }
 

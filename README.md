@@ -8,6 +8,14 @@ nix run            # start the TUI
 nix build          # ./result/bin/att
 ```
 
+## Continue a session in this directory
+
+After moving or renaming a project, start `att` in the new directory, select an
+old thread in the list or open it, and press `c`. After you confirm with `y`,
+att forks the session into a new one with a new id in the current directory and
+resumes it. The original session stays where it was. This works for Claude
+Code, Codex and opencode.
+
 ## Development
 
 ```bash
